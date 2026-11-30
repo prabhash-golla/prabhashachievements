@@ -172,7 +172,7 @@ h2.h i { color: var(--amber); font-style: italic; }
 .tile h4 { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
 .tile p { color: var(--dim); font-size: 0.95rem; }
 .tile p b { color: var(--text); font-weight: 600; }
-.t-bio { grid-column: span 4; }
+.t-bio { grid-column: 1 / -1; }
 .t-bio p { font-size: 1.05rem; margin-bottom: 14px; }
 .t-bio .big { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.25; color: var(--text); margin-bottom: 20px; }
 .t-bio .big i { color: var(--amber); }
@@ -252,15 +252,7 @@ h2.h i { color: var(--amber); font-style: italic; }
 .medal .yr { position: absolute; top: 28px; right: 28px; font-family: var(--serif); font-size: 3rem; color: rgba(255,255,255,.05); line-height: 1; }
 
 /* TIMELINE (education + experience) */
-.two { display: grid; grid-template-columns: 1fr; gap: clamp(56px, 8vw, 96px); }
-.two .tl.xp-list { max-width: 900px; }
-.edu .h { margin-bottom: 28px; }
-.edu .tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-left: 0; padding-left: 0; }
-.edu .ev { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; transition: border-color .3s, transform .3s; }
-.edu .ev:hover { border-color: var(--line2); transform: translateY(-4px); }
-.edu .ev::before { display: none; }
-.edu .ev:first-child { border-color: rgba(255,180,84,.3); }
-.edu .ev h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
 .tl { position: relative; padding-left: 30px; border-left: 1px solid var(--line2); display: flex; flex-direction: column; gap: 28px; }
 .ev { position: relative; }
 .ev::before { content: ''; position: absolute; left: -36.5px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--amber); }
@@ -273,14 +265,6 @@ h2.h i { color: var(--amber); font-style: italic; }
 .ev li { color: var(--dim); font-size: .92rem; padding-left: 18px; position: relative; }
 .ev li::before { content: '·'; position: absolute; left: 4px; color: var(--amber); font-weight: 900; }
 
-
-/* mobile menu */
-const navEl = document.getElementById('nav'), burger = document.getElementById('burger');
-function setNav(o) { navEl.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
-burger.addEventListener('click', () => setNav(!navEl.classList.contains('open')));
-navEl.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => setNav(false)));
-document.addEventListener('click', e => { if (!navEl.contains(e.target)) setNav(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 
 /* expandable experience */
 .xp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; }
@@ -326,7 +310,7 @@ footer a:hover { color: var(--amber); }
   .impact { grid-template-columns: repeat(2, 1fr); }
   .intern ul { grid-template-columns: 1fr; }
   .agrid { grid-template-columns: 1fr; }
-  .edu .tl { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; gap: 64px; }
   nav { top: 10px; left: 12px; right: 12px; transform: none; max-width: none; justify-content: space-between; padding: 6px 6px 6px 8px; }
   nav .brand { margin-right: auto; }
   nav a.cta { margin-left: 0; padding: 10px 16px; }
@@ -441,12 +425,7 @@ footer a:hover { color: var(--amber); }
       <h4>Who I am</h4>
       <p class="big">Prefinal-year <i>Dual Degree (B.Tech + M.Tech)</i> student at IIT Kharagpur, specializing in Computer Science and Engineering.</p>
       <p>My work spans distributed systems, deep learning, networking, and full-stack development. From designing fault-tolerant distributed databases to building transformer-based image captioning systems, I enjoy working at the intersection of <b>systems engineering and machine intelligence</b>.</p>
-      <p>Outside academics I'm Tech Head at KodeinKGP and a medalist in IIT Kharagpur's General Championship across maths olympiad, open soft, football, yoga, and product management.</p>
-    </div>
-    <div class="tile t-comp reveal d1">
-      <h4>Competitive programming</h4>
-      <div class="rate"><small>Codeforces</small><span class="big-n">Expert</span></div>
-      <div class="rate lc"><small>LeetCode</small><span class="big-n">Guardian</span></div>
+      <p>Outside academics I'm an <b>Expert on Codeforces</b> and <b>Guardian on LeetCode</b>, Tech Head at KodeinKGP and a medalist in IIT Kharagpur's General Championship across maths olympiad, open soft, football, yoga, and product management.</p>
     </div>
     <div class="tile t-deg reveal d1"><h4>Degree</h4><p><b>B.Tech (Hons.) + M.Tech</b><br>5Y Dual Degree · IIT Kharagpur<br>2022 – 2027</p></div>
     <div class="tile t-loc reveal d2"><h4>Location</h4><p><b>IIT Kharagpur, West Bengal</b><br>Home: Andhra Pradesh, India</p></div>
@@ -549,7 +528,7 @@ footer a:hover { color: var(--amber); }
     <div>
       <p class="kicker reveal">experience</p>
       <h2 class="h reveal d1">Teams I've <i>led.</i></h2>
-      <div class="tl xp-list">
+      <div class="tl">
         <div class="ev xp reveal">
           <button class="xp-head" type="button" aria-expanded="false">
             <span class="xp-info"><span class="when">May '24 — May '25</span><span class="xp-t">Tech Head</span><span class="org">KodeinKGP — IIT Kharagpur</span></span>
@@ -573,7 +552,7 @@ footer a:hover { color: var(--amber); }
         </div>
       </div>
     </div>
-    <div class="edu">
+    <div>
       <p class="kicker reveal">education</p>
       <h2 class="h reveal d1">Where I <i>learned.</i></h2>
       <div class="tl">
@@ -693,6 +672,14 @@ addEventListener('scroll', () => {
   let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
   links.forEach((a, i) => a.classList.toggle('active', i === cur));
 }, { passive: true });
+
+/* mobile menu */
+const navEl = document.getElementById('nav'), burger = document.getElementById('burger');
+function setNav(o) { navEl.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+burger.addEventListener('click', () => setNav(!navEl.classList.contains('open')));
+navEl.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => setNav(false)));
+document.addEventListener('click', e => { if (!navEl.contains(e.target)) setNav(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 
 /* expandable experience */
 document.querySelectorAll('.xp-head').forEach(b => b.addEventListener('click', () => {
