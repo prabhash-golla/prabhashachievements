@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cse.iitkgp.ac.in/~gollammp/sitemap.xml
