@@ -120,6 +120,8 @@ nav .brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--am
 nav a.l { font-size: 0.82rem; font-weight: 500; color: var(--dim); padding: 8px 14px; border-radius: 999px; transition: all 0.2s; }
 nav a.l:hover { color: var(--text); }
 nav a.l.active { background: var(--text); color: #000; }
+nav .links { display: contents; }
+nav .m-only, nav .burger { display: none; }
 nav a.cta { background: var(--amber); color: #000; font-weight: 600; font-size: 0.82rem; padding: 8px 16px; border-radius: 999px; margin-left: 4px; transition: transform 0.2s; }
 nav a.cta:hover { transform: scale(1.05); }
 
@@ -250,8 +252,16 @@ h2.h i { color: var(--amber); font-style: italic; }
 .medal .yr { position: absolute; top: 28px; right: 28px; font-family: var(--serif); font-size: 3rem; color: rgba(255,255,255,.05); line-height: 1; }
 
 /* TIMELINE (education + experience) */
-.two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: start; }
-.tl { position: relative; padding-left: 30px; border-left: 1px solid var(--line2); display: flex; flex-direction: column; gap: 34px; }
+.two { display: grid; grid-template-columns: 1fr; gap: clamp(56px, 8vw, 96px); }
+.two .tl.xp-list { max-width: 900px; }
+.edu .h { margin-bottom: 28px; }
+.edu .tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-left: 0; padding-left: 0; }
+.edu .ev { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; transition: border-color .3s, transform .3s; }
+.edu .ev:hover { border-color: var(--line2); transform: translateY(-4px); }
+.edu .ev::before { display: none; }
+.edu .ev:first-child { border-color: rgba(255,180,84,.3); }
+.edu .ev h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.tl { position: relative; padding-left: 30px; border-left: 1px solid var(--line2); display: flex; flex-direction: column; gap: 28px; }
 .ev { position: relative; }
 .ev::before { content: ''; position: absolute; left: -36.5px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--amber); }
 .ev:first-child::before { background: var(--amber); box-shadow: 0 0 14px var(--amber); }
@@ -262,6 +272,32 @@ h2.h i { color: var(--amber); font-style: italic; }
 .ev ul { display: flex; flex-direction: column; gap: 8px; }
 .ev li { color: var(--dim); font-size: .92rem; padding-left: 18px; position: relative; }
 .ev li::before { content: '·'; position: absolute; left: 4px; color: var(--amber); font-weight: 900; }
+
+
+/* mobile menu */
+const navEl = document.getElementById('nav'), burger = document.getElementById('burger');
+function setNav(o) { navEl.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+burger.addEventListener('click', () => setNav(!navEl.classList.contains('open')));
+navEl.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => setNav(false)));
+document.addEventListener('click', e => { if (!navEl.contains(e.target)) setNav(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+
+/* expandable experience */
+.xp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; }
+.xp-info { display: block; }
+.xp-info .when { display: block; font-family: var(--mono); font-size: .75rem; color: var(--amber); margin-bottom: 6px; }
+.xp-t { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.25; transition: color .2s; }
+.xp-info .org { display: block; color: var(--teal); font-size: .9rem; margin-top: 4px; }
+.xp-head:hover .xp-t { color: var(--amber); }
+.xp-pl { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; font-weight: 600; color: var(--dim); border: 1px solid var(--line2); padding: 7px 12px; border-radius: 999px; margin-top: 2px; transition: all .25s; }
+.xp-pl i { font-size: .7rem; transition: transform .3s; }
+.xp-head:hover .xp-pl { border-color: var(--amber); color: var(--amber); }
+.xp.open .xp-pl i { transform: rotate(45deg); }
+.xp-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.16,1,.3,1); }
+.xp-body > div { overflow: hidden; }
+.xp.open .xp-body { grid-template-rows: 1fr; }
+.xp-body ul { padding-top: 14px; }
+@media (max-width: 640px) { .xp-pl span { display: none; } .xp-pl { padding: 9px 11px; } .xp-t { font-size: 1.15rem; } }
 
 /* CONTACT */
 #contact { text-align: center; }
@@ -290,10 +326,18 @@ footer a:hover { color: var(--amber); }
   .impact { grid-template-columns: repeat(2, 1fr); }
   .intern ul { grid-template-columns: 1fr; }
   .agrid { grid-template-columns: 1fr; }
-  .two { grid-template-columns: 1fr; gap: 64px; }
-  nav a.l { display: none; }
-  nav a.l.show-m { display: inline-block; }
-  nav { top: 10px; }
+  .edu .tl { grid-template-columns: 1fr; }
+  nav { top: 10px; left: 12px; right: 12px; transform: none; max-width: none; justify-content: space-between; padding: 6px 6px 6px 8px; }
+  nav .brand { margin-right: auto; }
+  nav a.cta { margin-left: 0; padding: 10px 16px; }
+  nav .burger { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 40px; height: 40px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; cursor: pointer; flex: none; }
+  nav .burger span { width: 16px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .3s; }
+  nav.open .burger span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  nav.open .burger span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  nav .links { display: flex; flex-direction: column; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 8px; background: rgba(18,21,28,.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line2); border-radius: 22px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all .25s; }
+  nav.open .links { opacity: 1; visibility: visible; transform: none; }
+  nav .links a.l { display: block; font-size: 1.05rem; padding: 14px 18px; border-radius: 14px; }
+  nav .links a.l.m-only { display: block; }
   .term-body { min-height: 0; }
   .t-comp .rate { padding: 14px 0; }
 }
@@ -339,11 +383,6 @@ footer a:hover { color: var(--amber); }
 @media (max-width: 520px) {
   .pgrid { grid-template-columns: 1fr; }
   .btn { width: 100%; justify-content: center; padding: 15px 20px; }
-  nav { padding: 5px; }
-  nav .brand { font-size: 0; padding: 6px 10px; gap: 0; }
-  nav .brand i { width: 10px; height: 10px; }
-  nav a.l, nav a.cta { font-size: .8rem; padding: 9px 13px; }
-  nav a.cta { margin-left: 2px; }
 }
 @media (hover: none) {
   .tile:hover, .pcard:hover, .medal:hover { transform: none; }
@@ -358,14 +397,18 @@ footer a:hover { color: var(--amber); }
 
 <div id="loader"><div>Prabhash<i>.</i><span></span></div></div>
 
-<nav aria-label="Main">
+<nav aria-label="Main" id="nav">
   <a href="#hero" class="brand"><i></i>Prabhash</a>
-  <a href="#about" class="l">About</a>
-  <a href="#internship" class="l show-m">Internship</a>
-  <a href="#projects" class="l show-m">Work</a>
-  <a href="#achievements" class="l">Wins</a>
-  <a href="#journey" class="l">Journey</a>
+  <div class="links" id="navLinks">
+    <a href="#about" class="l">About</a>
+    <a href="#internship" class="l">Internship</a>
+    <a href="#projects" class="l">Work</a>
+    <a href="#achievements" class="l">Wins</a>
+    <a href="#journey" class="l">Journey</a>
+    <a href="#contact" class="l m-only">Contact</a>
+  </div>
   <a href="#contact" class="cta">Let's talk</a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
 </nav>
 
 <main>
@@ -497,7 +540,7 @@ footer a:hover { color: var(--amber); }
   <div class="agrid">
     <div class="medal reveal"><span class="yr">2026</span><div class="ic"><i class="fa-solid fa-trophy"></i></div><h3>Gold Medal (Captain)</h3><p>GC Maths Olympiad 2026, IIT Kharagpur</p></div>
     <div class="medal reveal d1"><span class="yr">2026</span><div class="ic"><i class="fa-solid fa-code"></i></div><h3>Gold Medal (Captain)</h3><p>GC Open Soft 2026, IIT Kharagpur</p></div>
-    <div class="medal silver reveal d2"><span class="yr">'23</span><div class="ic"><i class="fa-solid fa-medal"></i></div><h3>Multi-Disciplinary Silver</h3><p>Football (GC '23), Yoga ('23), Product Management ('23)</p></div>
+    <div class="medal silver reveal d2"><span class="yr">2023</span><div class="ic"><i class="fa-solid fa-medal"></i></div><h3>Multi-Disciplinary Silver</h3><p>Football (GC '23), Yoga ('23), Product Management ('23)</p></div>
   </div>
 </section>
 
@@ -506,25 +549,31 @@ footer a:hover { color: var(--amber); }
     <div>
       <p class="kicker reveal">experience</p>
       <h2 class="h reveal d1">Teams I've <i>led.</i></h2>
-      <div class="tl">
-        <div class="ev reveal">
-          <div class="when">May '24 — May '25</div>
-          <h3>Tech Head</h3><div class="org">KodeinKGP — IIT Kharagpur</div>
-          <ul><li>Led a diverse team of 50+ members, overseeing website maintenance and overall tech architecture</li><li>Promoted technology and framework adoption in web development through informative seminars and workshops</li></ul>
+      <div class="tl xp-list">
+        <div class="ev xp reveal">
+          <button class="xp-head" type="button" aria-expanded="false">
+            <span class="xp-info"><span class="when">May '24 — May '25</span><span class="xp-t">Tech Head</span><span class="org">KodeinKGP — IIT Kharagpur</span></span>
+            <span class="xp-pl" aria-hidden="true"><span>Details</span><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="xp-body"><div><ul><li>Led a diverse team of 50+ members, overseeing website maintenance and overall tech architecture</li><li>Promoted technology and framework adoption in web development through informative seminars and workshops</li></ul></div></div>
         </div>
-        <div class="ev reveal">
-          <div class="when">Mar '23 — May '25</div>
-          <h3>Web Developer &amp; Tree Census Coordinator</h3><div class="org">Technology Environment Society — IIT Kharagpur</div>
-          <ul><li>Led web development initiatives to maintain and upgrade the society's digital presence</li><li>Coordinated the Tree Census project, utilizing strong team building and event management skills</li></ul>
+        <div class="ev xp reveal">
+          <button class="xp-head" type="button" aria-expanded="false">
+            <span class="xp-info"><span class="when">Mar '23 — May '25</span><span class="xp-t">Web Developer &amp; Tree Census Coordinator</span><span class="org">Technology Environment Society — IIT Kharagpur</span></span>
+            <span class="xp-pl" aria-hidden="true"><span>Details</span><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="xp-body"><div><ul><li>Led web development initiatives to maintain and upgrade the society's digital presence</li><li>Coordinated the Tree Census project, utilizing strong team building and event management skills</li></ul></div></div>
         </div>
-        <div class="ev reveal">
-          <div class="when">Jul '23 — Jun '24</div>
-          <h3>Sub-head</h3><div class="org">Shaurya — IIT Kharagpur</div>
-          <ul><li>Managed logistics and event operations for Shaurya, ensuring smooth execution of activities</li></ul>
+        <div class="ev xp reveal">
+          <button class="xp-head" type="button" aria-expanded="false">
+            <span class="xp-info"><span class="when">Jul '23 — Jun '24</span><span class="xp-t">Sub-head</span><span class="org">Shaurya — IIT Kharagpur</span></span>
+            <span class="xp-pl" aria-hidden="true"><span>Details</span><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="xp-body"><div><ul><li>Managed logistics and event operations for Shaurya, ensuring smooth execution of activities</li></ul></div></div>
         </div>
       </div>
     </div>
-    <div>
+    <div class="edu">
       <p class="kicker reveal">education</p>
       <h2 class="h reveal d1">Where I <i>learned.</i></h2>
       <div class="tl">
@@ -644,6 +693,12 @@ addEventListener('scroll', () => {
   let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
   links.forEach((a, i) => a.classList.toggle('active', i === cur));
 }, { passive: true });
+
+/* expandable experience */
+document.querySelectorAll('.xp-head').forEach(b => b.addEventListener('click', () => {
+  const xp = b.closest('.xp'), open = xp.classList.toggle('open');
+  b.setAttribute('aria-expanded', open);
+}));
 
 /* copy email */
 document.getElementById('copyBtn').addEventListener('click', async function () {
